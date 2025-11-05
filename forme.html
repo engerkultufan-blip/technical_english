@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İngilizce Gelişim Rehberi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font Ailesi -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        /* Inter fontunu tüm sayfaya uygulama */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Aktif olmayan sekmeleri gizle */
+        .content-section {
+            display: none;
+        }
+        /* Aktif olan sekmeyi göster */
+        .content-section.active {
+            display: block;
+        }
+        /* Aktif menü bağlantısı stili */
+        .nav-link.active {
+            background-color: #4B5563; /* Tailwind gray-600 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Ana Konteyner -->
+    <div class="flex h-screen bg-gray-900 text-white">
+
+        <!-- Mobil Menü Butonu (Sadece mobilde görünür) -->
+        <button id="menu-toggle" class="lg:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 rounded-lg text-white">
+            <!-- Hamburger İkonu -->
+            <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <!-- Kapatma İkonu (Gizli) -->
+            <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Yan Menü (Sidebar) -->
+        <nav id="sidebar" class="w-72 bg-gray-800 h-full p-6 fixed lg:relative lg:translate-x-0 transform -translate-x-full lg:block transition-transform duration-300 ease-in-out z-40 overflow-y-auto">
+            <h1 class="text-2xl font-bold mb-8 text-center text-blue-300">İngilizce Rehberi</h1>
+            <ul class="space-y-2">
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700 active" data-target="home">Ana Sayfa</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="logic">İngilizce'nin Mantığı</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="methods">Kolay Öğrenme Yöntemleri</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="svo">Cümle Ögeleri (S-V-O)</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="words">Yaygın Kelimeler (İlk 1000)</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="phrases">Günlük Konuşma Kalıpları</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="grammar-topics">Kilit Gramer Konuları</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="situational">Durumsal İngilizce</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="common-mistakes">Yaygın Hatalar (Türkler İçin)</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="pronunciation">Telaffuz İpuçları</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="idioms">Deyimler ve Öbek Fiiller</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="writing-tips">Yazma İpuçları</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="resources">Kaynak Önerileri (Uygulama, Site)</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="reading">Okuma Materyalleri</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="podcasts">Podcast Önerileri</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="media">Dizi & Film Önerileri</a></li>
+                <li><a href="#" class="nav-link text-lg w-full block p-3 rounded-lg hover:bg-gray-700" data-target="technical-english">Teknik İngilizce</a></li>
+            </ul>
+        </nav>
+
+        <!-- Ana İçerik Alanı -->
+        <main class="flex-1 h-screen overflow-y-auto bg-gray-100 p-6 lg:p-12">
+
+            <!-- Ana Sayfa Bölümü -->
+            <div id="home" class="content-section active bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">İngilizce Gelişim Rehberine Hoş Geldiniz!</h2>
+                <p class="text-lg text-gray-700 mb-6">Bu uygulama, İngilizce öğrenme yolculuğunuzda size yardımcı olmak için tasarlanmıştır. İngilizce'nin temel mantığından en çok kullanılan kelimelere, günlük konuşma kalıplarından dizi önerilerine kadar ihtiyacınız olan her şeyi tek bir yerde bulabilirsiniz.</p>
+                <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-4 rounded-lg">
+                    <p class="font-semibold">Başlarken...</p>
+                    <p>Soldaki menüyü kullanarak ilgilendiğiniz bölüme hemen göz atabilirsiniz. Her bölüm, öğrenmenizi kolaylaştıracak pratik bilgiler içerir.</p>
+                </div>
+                <p class="text-gray-600 mt-6">Unutmayın, dil öğrenmek bir maratondur, sprint değil. Her gün yapacağınız küçük çalışmalar, uzun vadede büyük fark yaratacaktır. Başarılar!</p>
+            </div>
+
+            <!-- İngilizce'nin Mantığı Bölümü -->
+            <div id="logic" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">İngilizce'nin Mantığı: Neden Farklı?</h2>
+                <p class="text-gray-700 mb-4">İngilizce öğrenirken zorlanmamızın nedeni, Türkçe'den çok farklı bir dil ailesine (Germen dilleri) ait olmasıdır. Temel farklar:</p>
+                <ul class="list-disc list-inside text-gray-700 space-y-4">
+                    <li>
+                        <strong>Cümle Yapısı (SVO):</strong> Türkçe "Özne-Nesne-Yüklem" (Ali topu attı) yapısını kullanırken, İngilizce <strong class="font-semibold text-blue-600">"Özne-Yüklem-Nesne" (Subject-Verb-Object / SVO)</strong> yapısını kullanır.
+                        <p class="text-sm bg-gray-100 p-2 rounded mt-2">Örn: <code class="text-red-600">Ali</code> <code class="text-green-600">attı</code> <code class="text-blue-600">topu</code>. (Türkçe) vs. <code class="text-red-600">Ali</code> <code class="text-green-600">threw</code> <code class="text-blue-600">the ball</code>. (İngilizce)</p>
+                    </li>
+                    <li>
+                        <strong>Eklemeli Dil Değil:</strong> Türkçe'de kelimenin sonuna ekler getiririz (gel-di-m, ev-ler-de-ki). İngilizce'de ise bu anlamlar yardımcı fiiller (do, did, will, have) ve edatlar (in, on, at, from) ile sağlanır. Kelimeler genellikle "yalın" kalır.
+                    </li>
+                    <li>
+                        <strong>Cinsiyet (Gender):</strong> Almanca veya Arapça'nın aksine, İngilizce'de kelimeler (isimler) için gramatik cinsiyet (eril, dişil, nötr) yoktur. Bu, öğrenmeyi çok kolaylaştıran bir faktördür.
+                    </li>
+                    <li>
+                        <strong>Vurgu ve Tonlama:</strong> İngilizce "vurgu temelli" bir dildir. Kelimedeki vurgunun yeri (örneğin 'record fiili vs. 'record ismi) veya cümledeki tonlama, anlamı tamamen değiştirebilir.
+                    </li>
+                </ul>
+                <div class="mt-6 bg-green-50 border-l-4 border-green-500 text-green-800 p-4 rounded-lg">
+                    <p class="font-semibold">Anahtar Çıkarım:</p>
+                    <p>İngilizce öğrenirken Türkçe gibi düşünmeyi bırakıp, cümlenin en başına "KİM" ve "NE YAPTI" (Özne + Fiil) koymaya odaklanmalısınız.</p>
+                </div>
+            </div>
+
+            <!-- Kolay Öğrenme Yöntemleri Bölümü -->
+            <div id="methods" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">İngilizce Nasıl Kolay Öğrenilir?</h2>
+                <p class="text-gray-700 mb-6">Dil öğrenmek için "sihirli bir hap" yoktur, ancak süreci hızlandıran ve keyifli hale getiren kanıtlanmış yöntemler vardır:</p>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">1. Maruz Kalmak (Input)</h3>
+                        <p class="text-gray-700">Anlamasanız bile sürekli İngilizce dinleyin (podcast, müzik, film). Beyniniz zamanla seslere ve kalıplara aşina olacaktır. Bu, "edinme" (acquisition) yöntemidir.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">2. Aktif Öğrenme (Active Learning)</h3>
+                        <p class="text-gray-700">Sadece dinlemek yetmez. Yeni kelimeleri not alın, cümle içinde kullanmaya çalışın. Gramer kurallarını merak edip araştırın. Bu, "öğrenme" (learning) yöntemidir.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">3. Tutarlılık (Consistency)</h3>
+                        <p class="text-gray-700">Haftada bir gün 5 saat çalışmaktansa, her gün 20 dakika çalışmak çok daha etkilidir. Beyninizin yeni bilgiyi işlemesi ve kalıcı hafızaya alması için tekrar gerekir.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">4. Hata Yapmaktan Korkmamak</h3>
+                        <p class="text-gray-700">Öğrenmenin tek yolu hata yapmaktır. Yanlış cümle kurmaktan veya yanlış telaffuz etmekten çekinmeyin. Her hata, bir sonraki sefere doğrusunu yapmanız için bir fırsattır.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cümle Ögeleri (SVO) Bölümü -->
+            <div id="svo" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Cümlenin Temeli: S-V-O (Özne - Yüklem - Nesne)</h2>
+                <p class="text-gray-700 mb-4">İngilizce'deki cümlelerin %90'ı bu basit kalıba uyar. Bu yapıyı anladığınızda, binlerce farklı cümle kurabilirsiniz.</p>
+                
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <p class="text-center text-2xl font-bold mb-4">
+                        <span class="text-red-600">S (Subject)</span> - 
+                        <span class="text-green-600">V (Verb)</span> - 
+                        <span class="text-blue-600">O (Object)</span>
+                    </p>
+                    <p class="text-center text-lg text-gray-600 mb-6">
+                        <span class="text-red-600">(KİM / NE)</span> - 
+                        <span class="text-green-600">(NE YAPAR / NE YAPTI)</span> - 
+                        <span class="text-blue-600">(NEYİ / KİMİ)</span>
+                    </p>
+                
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-lg text-gray-800"><span class="text-red-600 font-semibold">I</span> <span class="text-green-600 font-semibold">love</span> <span class="text-blue-600 font-semibold">coffee</span>.</p>
+                            <p class="text-sm text-gray-600">(Ben severim kahveyi.)</p>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-800"><span class="text-red-600 font-semibold">She</span> <span class="text-green-600 font-semibold">is reading</span> <span class="text-blue-600 font-semibold">a book</span>.</p>
+                            <p class="text-sm text-gray-600">(O okuyor bir kitabı.)</p>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-800"><span class="text-red-600 font-semibold">They</span> <span class="text-green-600 font-semibold">bought</span> <span class="text-blue-600 font-semibold">a new car</span>.</p>
+                            <p class="text-sm text-gray-600">(Onlar satın aldı yeni bir arabayı.)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Yapıyı Genişletmek (Yer ve Zaman)</h3>
+                <p class="text-gray-700 mb-4">S-V-O kalıbını öğrendikten sonra, cümlenin sonuna "NEREDE" (Place) ve "NE ZAMAN" (Time) ekleyerek detaylandırabilirsiniz.</p>
+                
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <p class="text-center text-xl font-bold mb-4">S - V - O - (Yer) - (Zaman)</p>
+                    <div>
+                        <p class="text-lg text-gray-800">
+                            <span class="text-red-600">She</span> 
+                            <span class="text-green-600">is reading</span> 
+                            <span class="text-blue-600">a book</span> 
+                            <span class="text-purple-600">in the park</span> 
+                            <span class="text-orange-600">now</span>.
+                        </p>
+                        <p class="text-sm text-gray-600">(O, parkta şimdi kitap okuyor.)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yaygın Kelimeler (İlk 1000) Bölümü -->
+            <div id="words" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">En Yaygın 1000 Kelime</h2>
+                <p class="text-gray-700 mb-6">İngilizce'de günlük konuşmaların ve metinlerin yaklaşık %80'i en sık kullanılan 1000 kelimeyle yapılır. Bu kelimeleri öğrenmek, dili anlamanızda dev bir adım atmanızı sağlar.</p>
+                <p class="text-gray-700 mb-4">1000 kelimenin tamamını listelemek yerine, bu kelimelerin en kritik olanlarını kategorilere ayırdık. Tam listeler için aşağıdaki kaynakları kullanabilirsiniz:</p>
+                
+                <div class="flex space-x-4 mb-6">
+                     <a href="https://www.oxfordlearnersdictionaries.com/wordlists/oxford-3000-5000" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold bg-blue-100 p-2 rounded-lg">» Oxford 3000 Listesi (En önemliler)</a>
+                     <a href="https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/Contemporary_fiction" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold bg-blue-100 p-2 rounded-lg">» Frekans Listeleri</a>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- En Önemli Fiiller -->
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-green-600 mb-3">En Önemli Fiiller (Verbs)</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li>be (olmak)</li>
+                            <li>have (sahip olmak)</li>
+                            <li>do (yapmak)</li>
+                            <li>say (söylemek)</li>
+                            <li>go (gitmek)</li>
+                            <li>get (almak, olmak)</li>
+                            <li>make (yapmak, üretmek)</li>
+                            <li>know (bilmek)</li>
+                            <li>think (düşünmek)</li>
+                            <li>see (görmek)</li>
+                            <li>come (gelmek)</li>
+                            <li>want (istemek)</li>
+                            <li>use (kullanmak)</li>
+                            <li>find (bulmak)</li>
+                            <li>give (vermek)</li>
+                            <li>tell (anlatmak, söylemek)</li>
+                        </ul>
+                    </div>
+
+                    <!-- En Önemli İsimler -->
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-red-600 mb-3">En Önemli İsimler (Nouns)</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li>time (zaman, kez)</li>
+                            <li>person (kişi)</li>
+                            <li>year (yıl)</li>
+                            <li>way (yol, yöntem)</li>
+                            <li>day (gün)</li>
+                            <li>thing (şey)</li>
+                            <li>man (adam)</li>
+                            <li>world (dünya)</li>
+                            <li>life (hayat)</li>
+                            <li>hand (el)</li>
+                            <li>part (parça, bölüm)</li>
+                            <li>child (çocuk)</li>
+                            <li>eye (göz)</li>
+                            <li>woman (kadın)</li>
+                            <li>place (yer)</li>
+                            <li>work (iş, çalışma)</li>
+                        </ul>
+                    </div>
+
+                    <!-- En Önemli Sıfatlar -->
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-3">En Önemli Sıfatlar (Adjectives)</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li>good (iyi)</li>
+                            <li>new (yeni)</li>
+                            <li>first (ilk)</li>
+                            <li>last (son)</li>
+                            <li>long (uzun)</li>
+                            <li>great (harika, büyük)</li>
+                            <li>little (küçük, az)</li>
+                            <li>own (kendi)</li>
+                            <li>other (diğer)</li>
+                            <li>old (eski, yaşlı)</li>
+                            <li>right (doğru, sağ)</li>
+                            <li>big (büyük)</li>
+                            <li>high (yüksek)</li>
+                            <li>different (farklı)</li>
+                            <li>small (küçük)</li>
+                            <li>large (geniş, büyük)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bağlaçlar ve Edatlar (Yapı Taşları) -->
+                    <div class="bg-gray-50 p-4 rounded-lg border col-span-1 md:col-span-3">
+                        <h3 class="text-xl font-semibold text-purple-600 mb-3">Bağlaçlar ve Edatlar (Yapı Taşları)</h3>
+                        <p class="text-gray-700 mb-3">Bu kelimeler tek başına anlamsız görünse de, cümleleri birbirine bağlayan "tutkal" görevini görürler ve en sık kullanılan kelimelerdir.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>the (belirteç)</li>
+                                <li>a/an (belirteç)</li>
+                                <li>in (içinde)</li>
+                                <li>on (üzerinde)</li>
+                                <li>at (yer/zaman)</li>
+                            </ul>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>for (için)</li>
+                                <li>to (yönelme, -e, -a)</li>
+                                <li>of (iyelik, -nın)</li>
+                                <li>with (ile)</li>
+                                <li>from (den, dan)</li>
+                            </ul>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>and (ve)</li>
+                                <li>but (ama, fakat)</li>
+                                <li>or (veya, ya da)</li>
+                                <li>so (bu yüzden)</li>
+                                <li>because (çünkü)</li>
+                            </ul>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>if (eğer)</li>
+                                <li>when (zamanında)</li>
+                                <li>that (ki)</li>
+                                <li>as (gibi, olarak)</li>
+                                <li>about (hakkında, yaklaşık)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Günlük Konuşma Kalıpları Bölümü -->
+            <div id="phrases" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Günlük Konuşma Kalıpları (Survival English)</h2>
+                <p class="text-gray-700 mb-6">Gramer kurallarını düşünmeden, doğrudan ezberleyip kullanabileceğiniz, hayat kurtaran kalıplar.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Temel İletişim -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-teal-600 mb-3">1. Temel İletişim</h3>
+                        <ul class="list-none text-gray-700 space-y-3">
+                            <li><strong>Selamlaşma:</strong></li>
+                            <li>- How are you doing? (Nasılsın?)</li>
+                            <li>- What's up? (N'aber?)</li>
+                            <li>- I'm good, thanks. And you? (İyiyim, teşekkürler. Ya sen?)</li>
+                            
+                            <li class="mt-4"><strong>Anlamadığınızda:</strong></li>
+                            <li>- Sorry, I don't understand. (Üzgünüm, anlamıyorum.)</li>
+                            <li>- Could you repeat that, please? (Tekrar eder misiniz, lütfen?)</li>
+                            <li>- How do you say... in English? (... İngilizce'de nasıl denir?)</li>
+
+                            <li class="mt-4"><strong>Teşekkür ve Rica:</strong></li>
+                            <li>- Thank you so much. / Thanks a lot. (Çok teşekkürler.)</li>
+                            <li>- You're welcome. / No problem. (Rica ederim / Sorun değil.)</li>
+                            <li>- Excuse me... (Afedersiniz...)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Sosyal Kalıplar -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-3">2. Sosyal Kalıplar ve Fikir Belirtme</h3>
+                        <ul class="list-none text-gray-700 space-y-3">
+                            <li><strong>Fikir Sorma/Söyleme:</strong></li>
+                            <li>- What do you think? (Ne düşünüyorsun?)</li>
+                            <li>- I think... (Bence...)</li>
+                            <li>- In my opinion... (Benim fikrime göre...)</li>
+                            
+                            <li class="mt-4"><strong>Katılma/Katılmama:</strong></li>
+                            <li>- I agree. (Katılıyorum.)</li>
+                            <li>- Exactly. / Absolutely. (Kesinlikle.)</li>
+                            <li>- I don't think so. (Sanmıyorum / Katılmıyorum.)</li>
+
+                            <li class="mt-4"><strong>Genel Kalıplar:</strong></li>
+                            <li>- I have no idea. (Hiçbir fikrim yok.)</li>
+                            <li>- It doesn't matter. (Önemli değil.)</li>
+                            <li>- Take care. / See you later. (Kendine iyi bak / Sonra görüşürüz.)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kilit Gramer Konuları Bölümü -->
+            <div id="grammar-topics" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Kilit Gramer Konuları</h2>
+                <p class="text-gray-700 mb-6">Temel yapılar (Simple Present) harika bir başlangıçtır. İşte en sık ihtiyaç duyacağınız diğer iki zaman ve en önemli yardımcı fiiller:</p>
+                
+                <div class="space-y-6">
+                    <!-- Simple Past Tense -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">1. Simple Past Tense (Geçmiş Zaman)</h3>
+                        <p class="text-gray-700 mb-2">Bitmiş eylemleri anlatır. 'to be' fiili 'was/were' olur. Diğer fiiller 'did' yardımcı fiilini alır veya 'Düzensiz' (Irregular) ise değişir (go -> went).</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li>She <strong class="text-green-600">was</strong> tired yesterday. (Dün yorgundu.)</li>
+                            <li>They <strong class="text-green-600">watched</strong> a movie last night. (Dün gece film izlediler.)</li>
+                            <li>I <strong class="text-green-600">went</strong> to the store. (Mağazaya gittim.)</li>
+                            <li>He <strong class="text-red-600">did not (didn't)</strong> like the food. (Yemeği sevmedi.)</li>
+                            <li><strong class="text-purple-600">Did</strong> you see that? (Şunu gördün mü?)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Simple Future Tense (Will) -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">2. Simple Future Tense (Gelecek Zaman - 'Will')</h3>
+                        <p class="text-gray-700 mb-2">Anlık kararları, sözleri veya gelecek tahminlerini belirtmek için kullanılır. Çok basittir: <strong class="font-semibold">will + fiil (yalın)</strong>.</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li>I <strong class="text-green-600">will call</strong> you later. (Seni sonra ararım.)</li>
+                            <li>She <strong class="text-green-600">will be</strong> happy. (Mutlu olacak.)</li>
+                            <li>It <strong class="text-red-600">will not (won't)</strong> rain tomorrow. (Yarın yağmur yağmayacak.)</li>
+                            <li><strong class="text-purple-600">Will</strong> they come to the party? (Partiye gelecekler mi?)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Modal Verbs -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">3. 'Modal' Yardımcı Fiilleri</h3>
+                        <p class="text-gray-700 mb-2">Cümleye yetenek, gereklilik, tavsiye gibi anlamlar katarlar. Her zaman fiilin yalın haliyle kullanılırlar ('-s' takısı almazlar).</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>Can (Yetenek):</strong> I <strong class="text-green-600">can</strong> speak English. (İngilizce konuşabilirim.)</li>
+                            <li><strong>Must (Gereklilik/Zorunluluk):</strong> You <strong class="text-green-600">must</strong> stop. (Durmalısın.)</li>
+                            <li><strong>Should (Tavsiye):</strong> You <strong class="text-green-600">should</strong> rest. (Dinlenmelisin.)</li>
+                            <li><strong>May/Might (İhtimal):</strong> It <strong class="text-green-600">might</strong> rain. (Yağmur yağabilir.)</li>
+                            <li><strong>Can/Could (İzin/Rica):</strong> <strong class="text-purple-600">Can</strong> I use your pen? (Kalemini kullanabilir miyim?)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Durumsal İngilizce Bölümü -->
+            <div id="situational" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Durumsal İngilizce (Pratik Kalıplar)</h2>
+                <p class="text-gray-700 mb-6">Farklı durumlarda ihtiyaç duyacağınız temel "kurtarıcı" cümleler.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Seyahat -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-teal-600 mb-3">1. Seyahat (Travel)</h3>
+                        <ul class="list-none text-gray-700 space-y-3">
+                            <li><strong>At the Airport (Havaalanında):</strong></li>
+                            <li>- I'd like a window seat, please. (Pencere kenarı istiyorum, lütfen.)</li>
+                            <li>- Where is gate B21? (Kapı B21 nerede?)</li>
+                            <li>- My flight has been delayed. (Uçuşum ertelendi.)</li>
+                            <li class="mt-4"><strong>At the Hotel (Otelde):</strong></li>
+                            <li>- I have a reservation under the name... (...'ın adına bir rezervasyonum var.)</li>
+                            <li>- What time is check-out? (Çıkış saati kaçta?)</li>
+                            <li>- Could I have a wake-up call at 7 AM? (Beni sabah 7'de uyandırır mısınız?)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- İş / E-posta -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-3">2. İş / E-posta (Business / Email)</h3>
+                        <ul class="list-none text-gray-700 space-y-3">
+                            <li><strong>Resmi Başlangıç:</strong></li>
+                            <li>- Dear Mr. Smith, / Dear Ms. Jones, (Sayın...)</li>
+                            <li><strong>Samimi Başlangıç:</strong></li>
+                            <li>- Hi Sarah, / Hello Tom,</li>
+                            <li><strong>Sebep Belirtme:</strong></li>
+                            <li>- I am writing to inform you that... (Sizi ... konusunda bilgilendirmek için yazıyorum.)</li>
+                            <li>- I am writing to ask about... (... hakkında sormak için yazıyorum.)</li>
+                            <li><strong>Eklenti (Attachment):</strong></li>
+                            <li>- Please find the report attached. (Raporu ekte bulabilirsiniz.)</li>
+                            <li><strong>Kapanış:</strong></li>
+                            <li>- I look forward to hearing from you. (Sizden haber bekliyorum.)</li>
+                            <li>- Best regards, / Sincerely, (Saygılarımla,)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yaygın Hatalar Bölümü -->
+            <div id="common-mistakes" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Yaygın Hatalar (Türkler İçin)</h2>
+                <p class="text-gray-700 mb-6">Türkçe düşünmekten kaynaklanan veya kelime benzerliği nedeniyle düşülen yaygın tuzaklar.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Yalancı Arkadaşlar -->
+                    <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                        <h3 class="text-2xl font-semibold text-red-600 mb-3">1. "Yalancı Arkadaşlar" (False Friends)</h3>
+                        <p class="text-gray-700 mb-2">Benzeyip farklı anlama gelen kelimeler:</p>
+                        <ul class="list-none text-gray-700 space-y-3">
+                            <li><strong>Actually:</strong> "Aslında" demektir, "Aktüel/Güncel" değil.
+                                <span class="block text-sm text-gray-500">("Aktüel" = current, up-to-date)</span></li>
+                            <li><strong>Sympathetic:</strong> "Anlayışlı, halden anlayan" demektir, "Sempatik" değil.
+                                <span class="block text-sm text-gray-500">("Sempatik" = likeable, friendly)</span></li>
+                            <li><strong>Fabric:</strong> "Kumaş" demektir, "Fabrika" değil.
+                                <span class="block text-sm text-gray-500">("Fabrika" = factory)</span></li>
+                            <li><strong>Confident:</strong> "Kendine güvenen" demektir, "Konforlu" değil.
+                                <span class="block text-sm text-gray-500">("Konforlu" = comfortable)</span></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Gramer Hataları -->
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-3">2. Yaygın Gramer Tuzakları</h3>
+                        <ul class="list-none text-gray-700 space-y-3">
+                            <li><strong>Boring vs. Bored:</strong>
+                                <span class="block text-sm text-gray-500">"I am boring" (Ben sıkıcı biriyim) vs. "I am bored" (Ben sıkıldım). '-ing' hissi vereni, '-ed' hissi alanı tanımlar.</span></li>
+                            <li><strong>Have/Has Kullanımı:</strong>
+                                <span class="block text-sm text-gray-500">"Sende kalem var mı?" -> <strong class->"Do you have a pen?"</strong> (Have you a pen? -> çok nadir/eski kullanım).</span></li>
+                            <li><strong>Çoğullar (s takısı):</strong>
+                                <span class="block text-sm text-gray-500">"Two book" <strong class="text-red-600">(YANLIŞ)</strong> -> "Two book<strong class="text-green-600">s</strong>" <strong class="text-green-600">(DOĞRU)</strong>. 1'den fazla ise 's' takısı unutulmamalı.</span></li>
+                            <li><strong>No vs. Not:</strong>
+                                <span class="block text-sm text-gray-500">"I have <strong class="text-green-600">no</strong> money." (İsimden önce) vs. "It is <strong class="text-green-600">not</strong> true." (Fiil/Sıfattan sonra).</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Telaffuz İpuçları Bölümü -->
+            <div id="pronunciation" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Telaffuz İpuçları (Pronunciation)</h2>
+                <p class="text-gray-700 mb-6">Doğru telaffuz, anlaşılır olmanın anahtarıdır. Kelimeleri bilmeniz, onları doğru seslendiremediğiniz sürece işe yaramayabilir.</p>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">1. Kritik Sesler (Türkçe'de Olmayanlar)</h3>
+                        <p class="text-gray-700"><strong>TH Sesi (Peltek S/T):</strong> 'Thank you' (teşekkür) veya 'this' (bu) derken dilinizi hafifçe dişlerinizin arasına değdirin. 'Tank you' (Tank) veya 'dis' (Dis) demekten farklıdır.</p>
+                        <p class="text-gray-700 mt-2"><strong>W vs. V Sesi:</strong> 'W' (water, why) derken dudaklarınızı öne doğru büzün (U gibi). 'V' (very, voice) derken üst dişlerinizi alt dudağınıza değdirin (V gibi).</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">2. Kelime Vurgusu (Word Stress)</h3>
+                        <p class="text-gray-700">İngilizce'de kelimedeki bir hece, diğerlerinden daha güçlü vurgulanır. Yanlış vurgu kelimenin anlaşılmamasına neden olur.</p>
+                        <p class="text-gray-700 mt-2">Örn: 'PHO-to-graph' (Fotoğraf), 'pho-TO-grapher' (Fotoğrafçı), 'pho-to-GRA-phic' (Fotoğrafik). Vurgunun yeri değişiyor!</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">3. Gölgeleme (Shadowing)</h3>
+                        <p class="text-gray-700">En iyi telaffuz pratiğidir. Bir 'native speaker' (anadil konuşuru) dinlerken, duyduğunuz şeyi *aynı anda* ve *aynı tonlamayla* taklit ederek söylemeye çalışın. Birkaç saniye geriden de takip edebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deyimler ve Öbek Fiiller Bölümü -->
+            <div id="idioms" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Deyimler (Idioms) ve Öbek Fiiller (Phrasal Verbs)</h2>
+                <p class="text-gray-700 mb-6">Akıcı İngilizce konuşanlar, kelimelerin birebir anlamlarının dışına çıkarak bu kalıpları çok sık kullanır.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Phrasal Verbs -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-teal-600 mb-3">1. Öbek Fiiller (Fiil + Edat)</h3>
+                        <p class="text-gray-700 mb-2">Bir fiilin yanına 'up', 'on', 'out' gibi edatlar alarak tamamen yeni bir anlama bürünmesidir.</p>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Give up:</strong> Vazgeçmek, bırakmak. (I gave up smoking.)</li>
+                            <li><strong>Look for:</strong> Aramak. (I'm looking for my keys.)</li>
+                            <li><strong>Get up:</strong> Uyanmak, kalkmak. (I get up at 7 AM.)</li>
+                            <li><strong>Turn on / Turn off:</strong> Açmak / Kapatmak (Işık, TV).</li>
+                            <li><strong>Find out:</strong> Öğrenmek, keşfetmek. (I found out the truth.)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Idioms -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-3">2. Deyimler (Kalıplar)</h3>
+                        <p class="text-gray-700 mb-2">Kelimelerin gerçek anlamlarıyla ilgisi olmayan kalıplaşmış sözler.</p>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Piece of cake:</strong> Çok kolay. (The exam was a piece of cake.)</li>
+                            <li><strong>Break a leg:</strong> Bol şans! (Genellikle sahne öncesi söylenir.)</li>
+                            <li><strong>Under the weather:</strong> Keyifsiz, hasta hissetmek. (I'm feeling under the weather today.)</li>
+                            <li><strong>Once in a blue moon:</strong> Kırk yılda bir, çok nadiren.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yazma İpuçları Bölümü -->
+            <div id="writing-tips" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Yazma İpuçları (Writing)</h2>
+                <p class="text-gray-700 mb-6">Yazmak, öğrendiğiniz kelime ve gramer kurallarını aktif olarak kullanmanın en iyi yoludur.</p>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">1. Basit Başlayın (Günlük Tutun)</h3>
+                        <p class="text-gray-700">Her gün sadece 3 cümle bile olsa yazın. "Today I went to the park. I ate an apple. It was good." Bu basitlik, SVO yapısını oturtmanızı sağlar.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">2. Bağlaçları Kullanın</h3>
+                        <p class="text-gray-700">Yazdıkça cümlelerinizi "and" (ve), "but" (ama), "so" (bu yüzden), "because" (çünkü) gibi bağlaçlarla bağlamaya çalışın. Bu, düşüncelerinizi daha akıcı ifade etmenizi sağlar.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">3. Taklit Edin (İmitate)</h3>
+                        <p class="text-gray-700">Okuduğunuz basit bir makaledeki veya hikayedeki cümle yapısını alın ve kelimeleri değiştirerek kendi cümlenizi yazın. Bu, doğru kalıpları öğrenmenizi hızlandırır.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600">4. Dijital Araçlardan Yararlanın</h3>
+                        <p class="text-gray-700">Yazdıklarınızı 'Grammarly' veya 'Google Translate' gibi araçlara yazarak basit hatalarınızı (örn: 'he go' yerine 'he goes' olması gerektiği) kontrol edin. Hatalarınızdan ders çıkarın.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kaynak Önerileri Bölümü -->
+            <div id="resources" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Kaynak Önerileri (Uygulama, Site)</h2>
+                <p class="text-gray-700 mb-6">Öğrenme sürecinizi destekleyecek en iyi ve en çeşitli kaynaklar:</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Web Siteleri -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-teal-600 mb-3">Web Siteleri</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Duolingo/Busuu:</strong> Oyunlaştırılmış, temel seviye için eğlenceli başlangıç.</li>
+                            <li><strong>Quizlet:</strong> Kelime kartları (flashcards) oluşturmak ve çalışmak için harika.</li>
+                            <li><strong>Reddit (r/englishlearning):</strong> Soru sormak ve başkalarının hatalarından öğrenmek için.</li>
+                            <li><strong>BBC Learning English:</strong> Güncel haberler ve konular üzerinden, seviyelere göre ayrılmış dersler.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Konuşma Pratiği Uygulamaları -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-3">Konuşma Pratiği Uygulamaları</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Tandem / HelloTalk:</strong> Anadili İngilizce olan kişilerle mesajlaşma ve konuşma (dil takası).</li>
+                            <li><strong>iTalki:</strong> Uygun ücretlerle birebir online öğretmen veya konuşma partneri bulma.</li>
+                            <li><strong>Discord:</strong> İngilizce öğrenme sunucularına katılarak sesli sohbetlere girme.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sözlükler (Çok Önemli) -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-yellow-600 mb-3">Sözlükler (Çok Önemli)</h3>
+                        <p class="text-gray-700 mb-2">Türkçe-İngilizce sözlükler yerine İngilizce-İngilizce sözlük kullanmaya çalışın:</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Cambridge Dictionary:</strong> Açık, net tanımlar ve bol örnek cümle.</li>
+                            <li><strong>Wordreference:</strong> Özellikle deyimler ve argo kelimeler için güçlü forum desteği.</li>
+                            <li><strong>Google Translate:</strong> Hızlı çeviri için iyi, ancak gramerine asla %100 güvenmeyin.</li>
+                        </ul>
+                    </div>
+
+                    <!-- YouTube Kanalları -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-red-600 mb-3">YouTube Kanalları</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Engin Deniz (VoScreen):</strong> Türkler için harika telaffuz ve kalıp dersleri.</li>
+                            <li><strong>English with Lucy:</strong> Akıcı İngiliz aksanı ve kültürüne dair dersler.</li>
+                            <li><strong>Rachel's English:</strong> Amerikan aksanı ve telaffuzu üzerine en iyi kanallardan biri.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Okuma Materyalleri Bölümü -->
+            <div id="reading" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Okuma Materyalleri (Seviyeye Göre)</h2>
+                <p class="text-gray-700 mb-6">Okumak, yeni kelimeleri ve cümle yapılarını "doğal ortamında" görmenin en iyi yoludur.</p>
+                <div class="space-y-6">
+                    <!-- A1/A2 Başlangıç -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-green-600 mb-2">A1/A2 Seviyesi (Başlangıç)</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>Çocuk Kitapları:</strong> Dr. Seuss, "The Very Hungry Caterpillar" gibi basit ve tekrarlı metinler.</li>
+                            <li><strong>Seviyelendirilmiş Okuyucular (Graded Readers):</strong> Penguin Readers, Oxford Bookworms (Level 1-2).</li>
+                            <li><strong>Web Siteleri:</strong> Newsela (Haberleri basit seviyeye indirger), British Council Kids.</li>
+                        </ul>
+                    </div>
+
+                    <!-- B1 Orta -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-yellow-600 mb-2">B1 Seviyesi (Orta)</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>Genç Yetişkin (YA) Romanları:</strong> "Harry Potter" (ilk kitapları), "The Giver". Dili akıcıdır.</li>
+                            <li><strong>Kısa Hikayeler:</strong> Ernest Hemingway'in kısa hikayeleri (basit SVO yapısını çok kullanır).</li>
+                            <li><strong>Web Siteleri:</strong> BBC Learning English, VOA Learning English (Haberler).</li>
+                        </ul>
+                    </div>
+
+                    <!-- B2 ve Üzeri -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-red-600 mb-2">B2 ve Üzeri (İleri)</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>Romanlar:</strong> İlgi alanınıza giren herhangi bir popüler roman (örn: "Atomic Habits", "The Martian").</li>
+                            <li><strong>Haber Siteleri:</strong> The Guardian, The New York Times, BBC News (ana sitesi).</li>
+                            <li><strong>Medium:</strong> Farklı konularda binlerce makale.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Podcast Önerileri Bölümü -->
+            <div id="podcasts" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Podcast Önerileri (Dinleme Pratiği)</h2>
+                <p class="text-gray-700 mb-6">İşe giderken, spor yaparken veya ev işi yaparken İngilizce dinlemek, "maruz kalma" (input) için en verimli yoldur.</p>
+                <div class="space-y-6">
+                    <!-- Başlangıç -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-green-600 mb-2">Başlangıç Seviyesi</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>Coffee Break English:</strong> Kısa, temel dersler ve yavaş konuşma.</li>
+                            <li><strong>6 Minute English (BBC):</strong> Sadece 6 dakikada ilginç bir konu ve yeni kelimeler. Konuşma hızı B1'e daha yakındır ancak faydalıdır.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Orta -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-yellow-600 mb-2">Orta Seviye</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>The English We Speak (BBC):</strong> Her bölümde 3 dakikada bir deyim veya kalıp öğretir.</li>
+                            <li><strong>All Ears English Podcast:</strong> Amerikan aksanıyla doğal, akıcı ve enerjik sohbetler. Telaffuz ve kültür üzerine odaklanırlar.</li>
+                        </ul>
+                    </div>
+
+                    <!-- İleri -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-red-600 mb-2">İleri Seviye (Native)</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 bg-gray-50 p-4 rounded border">
+                            <li><strong>This American Life:</strong> Harika hikaye anlatıcılığı.</li>
+                            <li><strong>The Daily (New York Times):</strong> Günlük 20 dakikalık haber analizi.</li>
+                            <li>İlgi alanınızdaki herhangi bir podcast (komedi, bilim, teknoloji).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dizi & Film Önerileri Bölümü -->
+            <div id="media" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Dizi & Film Önerileri</h2>
+                <p class="text-gray-700 mb-6">Dil öğrenimini keyifli hale getirmenin en güzel yolu. Başlangıçta Türkçe altyazı kullanmak sorun değil, amaç kulak dolgunluğu. Orta seviyede İngilizce altyazıya geçmeye çalışın.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Başlangıç / Orta Seviye -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-3">Başlangıç / Orta Seviye</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Friends / How I Met Your Mother:</strong> Günlük konuşmalar, bol tekrar ve basit argo için mükemmel.</li>
+                            <li><strong>Modern Family:</strong> Yine günlük dil, farklı yaş gruplarından karakterler.</li>
+                            <li><strong>Animasyon Filmleri (Pixar, Disney):</strong> (Örn: Toy Story, Shrek) Dilleri genellikle net, basit ve anlaşılırdır.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- İleri Seviye -->
+                    <div class="bg-gray-50 p-6 rounded-lg border">
+                        <h3 class="text-2xl font-semibold text-red-600 mb-3">İleri Seviye</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>The Crown / Downton Abbey:</strong> (İngiliz Aksanı) Net, resmi ve zengin bir kelime dağarcığı sunar.</li>
+                            <li><strong>The Office (US):</strong> Doğal konuşma kalıpları ve "cringe" mizahı anlamak için.</li>
+                            <li><strong>Breaking Bad / Stranger Things:</strong> Daha karmaşık diyaloglar, argo ve hızlı konuşma.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teknik İngilizce Bölümü -->
+            <div id="technical-english" class="content-section bg-white p-8 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Teknik İngilizce (Engineering & STEM)</h2>
+                <p class="text-gray-700 mb-6">Mühendislik, bilim, yazılım ve diğer teknik (STEM) alanlarda kullanılan özel kelime dağarcığıdır. Bu alandaki kelimeler genellikle çok spesifiktir ve uluslararası standartlarda kullanılır.</p>
+                <p class="text-gray-700 mb-4">Sizin için 300.000 kelime olmasa da (Oxford 3000 gibi), en temel alanlardan bazı örnekler ve faydalı kaynak listeleri aşağıdadır:</p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Genel Teknik Terimler -->
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-3">Genel Teknik Terimler</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Analysis</strong> (Analiz)</li>
+                            <li><strong>Component</strong> (Bileşen, Parça)</li>
+                            <li><strong>Efficiency</strong> (Verimlilik)</li>
+                            <li><strong>Framework</strong> (Çerçeve, Yapı)</li>
+                            <li><strong>Compliance</strong> (Uyumluluk)</li>
+                            <li><strong>Prototype</strong> (Prototip)</li>
+                            <li><strong>Specification</strong> (Teknik Şartname)</li>
+                            <li><strong>Tolerance</strong> (Tolerans)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Yazılım / IT Terimleri -->
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-green-600 mb-3">Yazılım / IT Terimleri</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Algorithm</strong> (Algoritma)</li>
+                            <li><strong>Database</strong> (Veritabanı)</li>
+                            <li><strong>Variable</strong> (Değişken)</li>
+                            <li><strong>Function</strong> (Fonksiyon, İşlev)</li>
+                            <li><strong>Debug</strong> (Hata ayıklama)</li>
+                            <li><strong>Repository</strong> (Depo, örn: Git)</li>
+                            <li><strong>API (Application Programming Interface)</strong></li>
+                            <li><strong>Boolean</strong> (Mantıksal, 1/0)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Makine / Endüstri Terimleri -->
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="text-xl font-semibold text-red-600 mb-3">Makine / Endüstri Terimleri</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Velocity</strong> (Hız, Sürat)</li>
+                            <li><strong>Torque</strong> (Tork, Dönme momenti)</li>
+                            <li><strong>Leverage</strong> (Kaldıraç)</li>
+                            <li><strong>Friction</strong> (Sürtünme)</li>
+                            <li><strong>Calibration</strong> (Kalibrasyon)</li>
+                            <li><strong>Viscosity</strong> (Viskozite, Akmazlık)</li>
+                            <li><strong>Manufacturing</strong> (Üretim, İmalat)</li>
+                            <li><strong>Gear</strong> (Dişli)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">Kapsamlı Kaynaklar ve Listeler</h3>
+                <p class="text-gray-700 mb-4">Teknik İngilizce kelime dağarcığı çok geniştir. Aşağıdaki kaynaklar, "Akademik Kelime Listesi" ve mühendisliğe özel listeleri içerir:</p>
+                
+                <div class="flex flex-col space-y-4">
+                     <a href="https://www.academic-vocabulary.com/academic-word-list/" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold bg-blue-100 p-3 rounded-lg">» Academic Word List (AWL) - (Akademik/Teknik Metinler için Alt Liste)</a>
+                     <a href="https://www.ef.com/wwen/english-resources/english-vocabulary/engineering/" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold bg-blue-100 p-3 rounded-lg">» EF: Temel Mühendislik Kelimeleri</a>
+                     <a href="https://www.vocabulary.com/lists/28578" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold bg-blue-100 p-3 rounded-lg">» Vocabulary.com: The Language of Engineering</a>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Sayfa tamamen yüklendiğinde JavaScript kodunu çalıştır
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Gerekli DOM elementlerini seç
+            const navLinks = document.querySelectorAll(".nav-link");
+            const contentSections = document.querySelectorAll(".content-section");
+            const menuToggle = document.getElementById("menu-toggle");
+            const sidebar = document.getElementById("sidebar");
+            const menuOpenIcon = document.getElementById("menu-open-icon");
+            const menuCloseIcon = document.getElementById("menu-close-icon");
+
+            // Menü bağlantılarına tıklama olayı ekle
+            navLinks.forEach(link => {
+                link.addEventListener("click", function(event) {
+                    event.preventDefault(); // Sayfanın yeniden yüklenmesini engelle
+                    
+                    const targetId = this.getAttribute("data-target");
+                    
+                    // Tüm içerik bölümlerini gizle
+                    contentSections.forEach(section => {
+                        section.classList.remove("active");
+                    });
+                    
+                    // Sadece hedeflenen bölümü göster
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add("active");
+                    }
+                    
+                    // Tüm menü bağlantılarının 'active' stilini kaldır
+                    navLinks.forEach(nav => {
+                        nav.classList.remove("active");
+                    });
+                    
+                    // Sadece tıklanan bağlantıya 'active' stilini ekle
+                    this.classList.add("active");
+
+                    // Mobilde bir sekmeye tıklandığında menüyü kapat
+                    if (window.innerWidth < 1024) { // Tailwind'in lg breakpoint'i
+                        sidebar.classList.add("-translate-x-full");
+                        menuOpenIcon.classList.remove("hidden");
+                        menuCloseIcon.classList.add("hidden");
+                    }
+                });
+            });
+
+            // Mobil menü açma/kapatma butonu
+            menuToggle.addEventListener("click", function() {
+                sidebar.classList.toggle("-translate-x-full");
+                menuOpenIcon.classList.toggle("hidden");
+                menuCloseIcon.classList.toggle("hidden");
+            });
+
+        });
+    </script>
+
+</body>
+</html>
